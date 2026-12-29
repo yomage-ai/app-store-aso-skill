@@ -2,22 +2,24 @@
 name: app-store-aso
 description: >-
   Audit, plan, diagnose, and update Apple App Store Optimization (ASO) metadata,
-  keyword rankings, multi-language localizations, conversion assets, and review
-  compliance for iOS apps. Use whenever optimizing App Store search visibility,
-  drafting or reviewing App Name, Subtitle, 100-character Keywords, Promotional
-  Text, Description, IAP display names, In-App Events, or Custom Product Pages,
-  diagnosing why an app ranks poorly for target keywords, or running a
-  pre-submission metadata & review-guideline check. 适用于 iOS App 的苹果应用商店搜索优化（ASO）、撰写或审查名称/副标题/100字关键词/多语言文案、排查核心词搜不到、以及提审前的商店元数据与审核红线体检。
+  keyword rankings, multi-language localizations, conversion assets, and
+  ASO-related metadata compliance checks for iOS apps. Use whenever optimizing
+  App Store search visibility, drafting or reviewing App Name, Subtitle,
+  100-character Keywords, Promotional Text, Description, IAP display names,
+  In-App Events, or Custom Product Pages, diagnosing why an app ranks poorly for
+  target keywords, or running a pre-release ASO metadata self-check. 适用于 iOS App
+  的苹果应用商店搜索优化（ASO）、撰写或审查名称/副标题/100字关键词/多语言文案、排查核心词搜不到、以及发版前基于经验的 ASO 相关配置与文案合规自查。
 ---
 
-# App Store ASO 优化与合规工作流
+# App Store ASO 优化与配置自查工作流
 
 > 语言约定：始终使用**用户当前提问的语言**回复（中文提问用中文，英文提问用英文）。
 
-本 Skill 帮助 AI 编程助手系统化完成 Apple App Store 搜索优化（ASO）、关键词排名排障与提审前合规自查。
+本 Skill 帮助 AI 助手系统化完成 Apple App Store 搜索优化（ASO）、关键词排名排障与发版前 ASO 相关配置的合规自查。
 
 **核心严谨原则（必须遵守）**：
 - **明确区分「Apple 官方文档规则」与「行业实测经验」**：苹果从未公开完整的搜索权重公式。向用户解释原因或建议时，凡属官方文档明文（如索引字段、字符上限、审核条款）可直接按规则执行；凡属行业实测规律（如主标题长度稀释、跨区副索引），必须如实说明是行业经验/实测观察，不包装成苹果官方承诺。
+- **如实说明合规检查边界**：苹果 App Store 审核涵盖功能、性能、隐私、支付、内容等诸多维度。本 Skill 仅基于经验辅助分析和排查 **ASO 相关文案与配置** 的常见合规问题，**不覆盖其他审核维度，也不得向用户暗示检查后就一定能通过审核或避免被拒**。
 - **所有优化结论以真实项目代码、线上商店页面与实时搜索数据为依据**：不凭空捏造功能，不盲目删掉用户已有排名的流量词。
 - **后台操作安全红线**：若通过浏览器或 API 协助修改 App Store Connect 后台，**默认仅点击「保存 / Save」**，未获用户当轮明确授权，**严禁点击「提交审核 / Submit for Review」或「移出审核 / Remove from Review」**。
 
@@ -29,7 +31,7 @@ description: >-
 
 1. **场景 A｜首次 / 全量 ASO 优化与出稿**：准备上架、或已上架但从未系统做过 ASO。
 2. **场景 B｜核心词搜不到 / 排名靠后排障**：用户反馈搜某些关键词找不到自己的 App，甚至低评分新 App 排在前面。
-3. **场景 C｜发新版本提审前体检**：准备提交新版本，核对 ASO 是否同步覆盖新卖点，并全量扫描拒审红线。
+3. **场景 C｜发新版本前 ASO 配置自查**：准备发布新版本，核对 ASO 是否同步覆盖新卖点，并按经验排查 ASO 相关文案与配置的常见合规问题。
 
 收集基线信息（按已有条件能查多少查多少，不向用户索要多余背景）：
 - 读取项目代码、`app.json` / `Info.plist`、现有商店文案文件，明确真实核心功能、内购/订阅方案、支持语言和目标市场；
@@ -98,9 +100,9 @@ node scripts/check-rank.mjs --term "<目标关键词>" --country cn --app-id <Ap
 
 ---
 
-## 场景 C：发新版本提审前 ASO & 合规体检
+## 场景 C：发新版本前 ASO 配置自查
 
-逐项对照 [`references/rules-and-compliance.md`](./references/rules-and-compliance.md) 的门禁清单扫描，发现任何问题按「阻断提审（必改）」与「建议优化（可选）」分级汇报：
+逐项对照 [`references/rules-and-compliance.md`](./references/rules-and-compliance.md) 的清单扫描（注意向用户明确：这里只检查 ASO 相关文案与配置，不代表整包审核一定通过），发现问题按「建议优先修正（高风险）」与「建议优化（可选）」分级汇报：
 
 1. **新功能同步核对**：本版本新增的核心卖点是否已写进 `What's New`、`Promotional Text`、`Keywords` 与新版截图；截图界面是否与最新代码一致（多语言商店图内的 App 界面语言是否匹配）。
 2. **2.3.7 价格与促销词扫描**：全部语言的 `Name / Subtitle` 不含「免费 / Free / 限时特惠 / 价格数字」。

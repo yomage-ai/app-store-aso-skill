@@ -2,15 +2,15 @@
 
 [简体中文](./README.md) | [English](./README.en.md)
 
-An open-source Apple App Store Optimization (ASO) skill for iOS indie developers and AI coding agents (Claude Code, Codex, Cursor, Antigravity, etc.).
+An open-source Apple App Store Optimization (ASO) AI skill for iOS indie developers, compatible with Claude Code, Codex, Cursor, Antigravity, and web AI chats.
 
-Once installed, just talk to your agent in plain language—it audits your App Store Connect metadata, checks live keyword rankings against competitors, drafts localized store copy, and catches common App Review rejections before you submit.
+Once installed, just talk to your AI in plain language—it audits your App Store Connect metadata, checks live keyword rankings against competitors, drafts localized store copy, and helps review common compliance issues in your ASO metadata before release.
 
 ## What It Helps You Do
 
 1. **Full ASO Audit & Copywriting**: Optimize App Name (30 chars), Subtitle (30 chars), Keywords (100 chars), localizations, Promotional Text, IAP display names, In-App Events, and Custom Product Pages.
 2. **Keyword Rank Diagnostics**: Includes a zero-dependency script that queries Apple's public Search API to inspect your current rank and compare title length and rating counts against top competitors.
-3. **Pre-Submission Compliance Gate**: Catches common metadata rejections (Guideline 2.3.7 price/free terms in Name/Subtitle, 4.1 third-party trademarks, 3.1.2(c) missing Privacy Policy / EULA links across all localizations). When automating App Store Connect in a browser, the agent defaults to **Save only—never Submit for Review** without explicit approval.
+3. **Pre-Release ASO Metadata Check**: Checks whether your ASO copy and screenshots match the new release, and flags experience-based compliance risks in store metadata (such as price/free terms in Name/Subtitle, third-party trademarks in copy/screenshots, or missing Privacy Policy / EULA links in localized subscription descriptions).
 
 ## Installation
 
@@ -38,7 +38,7 @@ Download [`SKILL.md`](./SKILL.md) and drop it directly into any AI chat alongsid
 
 - **First-time optimization**: `Audit and optimize the App Store ASO for this project, and draft final copy for Name, Subtitle, Keywords, and localizations.`
 - **Missing from search**: `My app doesn't show up when searching "habit tracker" on the US App Store. Check live rankings, compare with top competitors, and suggest fixes.`
-- **Pre-release check**: `I'm about to submit a new version. Check if our App Store ASO metadata and screenshots match the new features and scan for review redlines.`
+- **Pre-release check**: `I'm about to release a new version. Check if our App Store ASO metadata and screenshots match the new features and review common ASO compliance issues.`
 
 ## Included Tool: Live Keyword Rank Checker
 
@@ -50,8 +50,8 @@ node scripts/check-rank.mjs --term "pomodoro timer" --country us --app-id YOUR_A
 
 ## Disclaimer
 
-- This skill clearly separates **documented Apple rules** from **empirical ASO practices**. Apple does not publish its exact ranking formula, and results vary by category competition.
-- For guidance and compliance self-checks only; no specific rank or download outcome is guaranteed.
+- This skill clearly separates **documented Apple rules** from **empirical ASO practices**. Apple does not publish its exact ranking formula, and results vary by category competition; no specific rank or download outcome is guaranteed.
+- **Review scope**: Apple App Review evaluates many areas including functionality, performance, privacy, payments, and content. This skill only assists with checking common compliance issues in **ASO-related metadata and store copy** based on experience—it does **not** cover the full App Review scope or guarantee approval.
 
 ## License
 
