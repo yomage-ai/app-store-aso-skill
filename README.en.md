@@ -2,9 +2,9 @@
 
 [简体中文](./README.md) | [English](./README.en.md)
 
-An open-source Apple App Store Optimization (ASO) AI skill for iOS indie developers, compatible with Claude Code, Codex, Cursor, Antigravity, and web AI chats.
+An open-source Apple App Store Optimization (ASO) AI skill for iOS indie developers, compatible with Claude Code, Codex, Cursor, Antigravity, and other agents.
 
-Once installed, just talk to your AI in plain language—it audits your App Store Connect metadata, checks live keyword rankings against competitors, drafts localized store copy, and helps review common compliance issues in your ASO metadata before release.
+Once installed, just talk to your agent in plain language—it audits your App Store Connect metadata, checks live keyword rankings against competitors, drafts localized store copy, and helps review common compliance issues in your ASO metadata before release.
 
 ## What It Helps You Do
 
@@ -14,29 +14,13 @@ Once installed, just talk to your AI in plain language—it audits your App Stor
 
 ## Installation
 
-### Option 1: One-Line CLI (Recommended)
-
 ```bash
 npx skills add yomage-ai/app-store-aso-skill
 ```
 
-### Option 2: Git Clone
+## Usage
 
-```bash
-# Antigravity / Codex / generic Agent Skills
-git clone https://github.com/yomage-ai/app-store-aso-skill.git .agents/skills/app-store-aso
-
-# Claude Code
-git clone https://github.com/yomage-ai/app-store-aso-skill.git .claude/skills/app-store-aso
-```
-
-### Option 3: No Plugin Needed (Web AI)
-
-Download [`SKILL.md`](./SKILL.md) and drop it directly into any AI chat **together with your app summary, core features, existing store metadata, or repository** so the AI has your project context.
-
-## Example Prompts
-
-After installing, **open your AI agent inside your app's project repository** (so it can read your codebase and config directly), then just talk to it in plain language:
+After installing, open your AI agent inside your app's project repository (so it can read your codebase and config directly), then just talk to it in plain language:
 
 - **First-time optimization**: `Audit and optimize the App Store ASO for this project, and draft final copy for Name, Subtitle, Keywords, and localizations.`
 - **Missing from search**: `My app doesn't show up when searching "habit tracker" on the US App Store. Check live rankings, compare with top competitors, and suggest fixes.`

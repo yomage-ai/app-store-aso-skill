@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | [English](./README.en.md)
 
-给 iOS 独立开发者准备的开源苹果商店搜索优化（ASO）AI Skill，支持 Claude Code、Codex、Cursor、Antigravity 等 Agent，也支持网页版 AI 直接使用。
+给 iOS 独立开发者准备的开源苹果商店搜索优化（ASO）AI Skill，支持 Claude Code、Codex、Cursor、Antigravity 等 Agent。
 
 装好之后，不用自己去背苹果后台的各项字段规则，平时直接跟 AI 说一句大白话，它就能帮你分析现状、查竞品排名、写出可直接填入后台的文案，并按经验辅助检查 ASO 相关配置有没有常见的合规问题。
 
@@ -12,31 +12,15 @@
 2. **搜不到核心词排障**：自带公开搜索查询脚本，实时抓前排竞品的标题长度和评分对比，判断是不是标题太长稀释权重或少了关键配置。
 3. **发版前 ASO 配置自查**：对照新功能检查 ASO 文案和截图是不是最新，并按经验排查 ASO 配置里常见的合规问题（如名称/副标题写价格词、文案或截图带第三方商标、多语言订阅描述漏填隐私政策与 EULA 链接）。
 
-## 安装方法
-
-### 方式一：一行命令安装（推荐）
+## 安装
 
 ```bash
 npx skills add yomage-ai/app-store-aso-skill
 ```
 
-### 方式二：Git Clone 到项目或全局 Skills 目录
+## 怎么用
 
-```bash
-# Antigravity / Codex / 通用 Agent Skills
-git clone https://github.com/yomage-ai/app-store-aso-skill.git .agents/skills/app-store-aso
-
-# Claude Code
-git clone https://github.com/yomage-ai/app-store-aso-skill.git .claude/skills/app-store-aso
-```
-
-### 方式三：不用装插件，直接发给任何 AI
-
-如果你用的是网页版 AI，直接下载本仓库的 [`SKILL.md`](./SKILL.md) 拖进对话框，**同时把你的 App 简介、核心功能或现有商店文案（或仓库）发给它**，再让它帮你分析即可。
-
-## 装完怎么用
-
-安装好后，**在你的 App 项目仓库目录下打开你的 AI Agent**（这样 AI 能直接读你的项目代码和配置），不用记固定提示词，直接说大白话就行：
+安装好后，在你的 App 项目仓库目录下打开 Agent（这样 AI 能直接读你的项目代码和配置），不用记固定提示词，直接说大白话就行：
 
 - **第一次优化**：`帮我做一下这个项目的 App Store ASO 优化，给出名称、副标题、关键词和多语言终稿。`
 - **搜不到某个词**：`我在 App Store 搜「某某词」找不到我的 App，帮我查下实时排名和前排竞品对比，看看怎么改。`
