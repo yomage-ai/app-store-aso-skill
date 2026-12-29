@@ -32,9 +32,11 @@ git clone https://github.com/yomage-ai/app-store-aso-skill.git .claude/skills/ap
 
 ### Option 3: No Plugin Needed (Web AI)
 
-Download [`SKILL.md`](./SKILL.md) and drop it directly into any AI chat alongside your app description or App Store metadata.
+Download [`SKILL.md`](./SKILL.md) and drop it directly into any AI chat **together with your app summary, core features, existing store metadata, or repository** so the AI has your project context.
 
 ## Example Prompts
+
+After installing, **open your AI agent inside your app's project repository** (so it can read your codebase and config directly), then just talk to it in plain language:
 
 - **First-time optimization**: `Audit and optimize the App Store ASO for this project, and draft final copy for Name, Subtitle, Keywords, and localizations.`
 - **Missing from search**: `My app doesn't show up when searching "habit tracker" on the US App Store. Check live rankings, compare with top competitors, and suggest fixes.`
